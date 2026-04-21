@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Losowanie 3 cyfr</title>
+  <style>
+    :root {
+      --bg: #f6efe5;
+      --card: #fffaf4;
+      --text: #1f1a17;
+      --accent: #d66b2d;
+      --accent-dark: #a74e1d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #ffe2c7 0%, transparent 35%),
+        linear-gradient(135deg, var(--bg), #f1dcc5);
+      color: var(--text);
+    }
+
+    .card {
+      width: min(92vw, 420px);
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 18px 50px rgba(80, 45, 20, 0.14);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #5a4c44;
+    }
+
+    .digits {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .digit {
+      width: 72px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: #fff;
+      border: 2px solid #f0d0b5;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #f08b3d);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Mini aplikacja</h1>
+    <p>Kliknij przycisk, a wylosują się 3 cyfry od 0 do 9.</p>
+
+    <section class="digits" aria-label="Wylosowane cyfry">
+      <div class="digit" id="digit1">0</div>
+      <div class="digit" id="digit2">0</div>
+      <div class="digit" id="digit3">0</div>
+    </section>
+
+    <button id="drawButton">Losuj 3 cyfry</button>
+  </main>
+
+  <script>
+    const digits = [
+      document.getElementById("digit1"),
+      document.getElementById("digit2"),
+      document.getElementById("digit3")
+    ];
+
+    const drawButton = document.getElementById("drawButton");
+
+    function randomDigit() {
+      return Math.floor(Math.random() * 10);
+    }
+
+    function drawDigits() {
+      digits.forEach((digitBox) => {
+        digitBox.textContent = randomDigit();
+      });
+    }
+
+    drawButton.addEventListener("click", drawDigits);
+  </script>
+</body>
+</html>
